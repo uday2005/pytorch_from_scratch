@@ -1,4 +1,4 @@
-from py_torch_from_scratch import Tensor
+from core.Tensor import Tensor
 import numpy as np
 
 class Sigmoid:
@@ -40,14 +40,14 @@ class ReLU:
     def forward(self, x:Tensor) -> Tensor :
         # self.out =  max(0 , x.data)
         # x.data will be like tensor and max is used to compare the tensor so we shoudl use each element wise operations
-        self.out = maximum(0 , x.data)
+        self.out = np.maximum(0 , x.data)
         return Tensor(self.out)
 
     def __call__(self, x:Tensor) -> Tensor :
         # call is a special magic methods which will allow us to treat the class instance like a function
         return self.forward(x)
 
-    def __backward__(self, grad:Tensor) -> Tensor :
+    def __backward__(self, grad:Tensor) -> Tensor : 
         # will be implemented later during backprop implementation
         pass
 
@@ -55,7 +55,7 @@ class Tanh:
     def parameters(self):
         return []
 
-    def forward(self, data:Tensor) -> Tensor :
+    def forward(self, x:Tensor) -> Tensor :
         # out  = (np.exp(x.data)-np.exp(-x.data))/(np.exp(x.data)+np.exp(-x.data))
         #If we would have just did this implementation then it can overflow for large number so  using internal numpy imp
         self.out = np.tanh(x.data)
@@ -101,7 +101,7 @@ class GeLU:
 
     def forward(self, x:Tensor) -> Tensor :
         # [GELU(x) = x * {sigmoid(1.702*x)}] approximate gelu in terms in sigmoid
-        sigmoid_part = (1.0 /(1.0+ np.exp(-1.702 * x.data))
+        sigmoid_part = (1.0 /(1.0+ np.exp(-1.702 * x.data)))
         out = x.data * sigmoid_part
         return Tensor(out)
 
